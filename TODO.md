@@ -18,6 +18,7 @@
 - [x] Create the reusable `portfolio-refresh-seo` skill for resume-backed portfolio refreshes and SEO validation.
 - [x] Add a Q&A navigation tab and deterministic assistant with resume-grounded answers about Tilen, services, this website, and LottoOps.
 - [x] Add a direct `https://lottoops.com/` link to the LottoOps portfolio case study.
+- [x] Add the “How I Work” client collaboration and delivery policy covering discovery, weekly communication, scope and timeline management, feedback loops, troubleshooting, handoff, and documentation.
 
 ## Acceptance criteria
 
