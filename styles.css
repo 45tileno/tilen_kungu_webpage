@@ -33,3 +33,27 @@
 .process-card-accent .process-points strong{color:var(--accent)}
 @media(max-width:900px){.process-grid{grid-template-columns:1fr}.process-heading .section-intro{max-width:700px}}
 @media(max-width:600px){.process-card{padding:22px}.process-card h3{margin-top:32px;font-size:1.35rem}}
+
+/* Workflow cards and consultation conversion section */
+.process-card:nth-child(1){background:var(--soft)}
+.process-card:nth-child(2){background:var(--navy);color:var(--white);border-color:var(--navy)}
+.process-card:nth-child(2) .process-number{color:var(--accent)}
+.process-card:nth-child(2) .process-points p{color:#d1e6dc}
+.process-card:nth-child(2) .process-points strong{color:var(--accent)}
+.process-card:nth-child(3){background:var(--accent);color:var(--navy);border-color:var(--accent)}
+.process-card:nth-child(3) .process-number{color:var(--indigo)}
+.process-card:nth-child(3) .process-points p,.process-card:nth-child(3) .process-points strong{color:var(--navy)}
+.process-card:nth-child(4){background:#fff;border-color:var(--line);box-shadow:var(--shadow)}
+.consultation-section{background:var(--soft)}
+.consultation-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px;align-items:start}
+.consultation-copy h2{max-width:520px}
+.consultation-copy .lead{max-width:540px;margin-top:28px}
+.consultation-notes{border-top:1px solid var(--line);margin-top:38px}
+.consultation-notes p{margin:0;padding:14px 0;border-bottom:1px solid var(--line);font-size:.92rem;font-weight:700}
+.consultation-notes span{display:inline-block;width:34px;color:var(--indigo);font-size:.72rem}
+.consultation-form-wrap{padding:28px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.consultation-form select{width:100%;border:1px solid var(--line);border-radius:0;background:#fbfcfd;padding:13px 14px;color:var(--ink);outline:0}
+.consultation-form select:focus{border-color:var(--indigo);box-shadow:0 0 0 4px rgba(31,107,82,.16)}
+.consultation-form .form-footnote{margin-top:0}
+@media(max-width:900px){.consultation-grid{grid-template-columns:1fr;gap:36px}}
+@media(max-width:600px){.consultation-form-wrap{padding:19px}}

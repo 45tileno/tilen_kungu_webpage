@@ -86,6 +86,32 @@ contactForm?.addEventListener('submit', async event => {
   } catch (error) { setFormMessage(error.message || 'Unable to send your message right now.'); }
   finally { submitButton.disabled = false; submitButton.innerHTML = 'Send message <span aria-hidden="true">↗</span>'; }
 });
+
+const consultationForm = document.querySelector('#consultationForm');
+const consultationMessage = document.querySelector('#consultationMessage');
+consultationForm?.addEventListener('submit', event => {
+  event.preventDefault();
+  const values = Object.fromEntries(new FormData(consultationForm).entries());
+  if (Object.values(values).some(value => !String(value).trim())) {
+    if (consultationMessage) {
+      consultationMessage.textContent = 'Please complete the consultation details before continuing.';
+      consultationMessage.className = 'form-status error';
+    }
+    return;
+  }
+  const subject = `Consultation request: ${values.consultationType}`;
+  const message = `Preferred timeline: ${values.timeline}\n\nProject details:\n${values.details}`;
+  const setValue = (selector, value) => { const field = document.querySelector(selector); if (field) field.value = value; };
+  setValue('#name', values.name);
+  setValue('#email', values.email);
+  setValue('#subject', subject);
+  setValue('#message', message);
+  if (consultationMessage) {
+    consultationMessage.textContent = 'Your consultation request is prepared below. Log in to send it securely.';
+    consultationMessage.className = 'form-status success';
+  }
+  document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
 checkAuth();
 
 const chatPanel = document.querySelector('[data-chat-panel]');
