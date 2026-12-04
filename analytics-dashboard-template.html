@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Analytics dashboard template | Tilen Kungu</title>
+  <style>
+    :root {
+      --ink: #102b22;
+      --muted: #668176;
+      --navy: #08251d;
+      --navy-2: #123d30;
+      --mint: #b9d8c8;
+      --mint-2: #e8f2ed;
+      --paper: #f7faf8;
+      --line: #d4e2db;
+      --yellow: #f4c84a;
+      --white: #fff;
+      --shadow: 0 18px 48px rgba(8, 37, 29, .10);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.5 Inter, ui-sans-serif, system-ui, sans-serif; }
+    button, select { font: inherit; }
+    .dashboard-shell { width: min(1240px, calc(100% - 40px)); margin: 0 auto; }
+    .dashboard-header { padding: 34px 0 28px; background: var(--navy); color: var(--white); }
+    .header-row { display: flex; justify-content: space-between; align-items: end; gap: 28px; }
+    .eyebrow { margin: 0 0 8px; color: var(--mint); font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin-bottom: 8px; font-size: clamp(2rem, 5vw, 3.8rem); letter-spacing: -.055em; line-height: 1; }
+    .header-copy { max-width: 620px; color: #cfe1d8; }
+    .controls { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+    .controls label { color: var(--mint); font-size: .78rem; font-weight: 700; }
+    select { border: 1px solid #527669; border-radius: 4px; background: var(--navy-2); color: var(--white); padding: 10px 12px; }
+    main { padding: 34px 0 60px; }
+    .notice { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 22px; padding: 14px 16px; border: 1px solid #e8d486; background: #fff9dd; color: #624f0d; }
+    .notice strong { display: block; margin-bottom: 2px; }
+    .notice p { margin: 0; font-size: .88rem; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 22px; }
+    .card { border: 1px solid var(--line); background: var(--white); box-shadow: var(--shadow); }
+    .kpi { min-height: 150px; padding: 20px; }
+    .kpi-label { color: var(--muted); font-size: .76rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .kpi-value { margin: 12px 0 4px; font-size: 2.35rem; font-weight: 800; letter-spacing: -.06em; }
+    .kpi-note { margin: 0; color: var(--muted); font-size: .82rem; }
+    .accent-card { background: var(--navy); color: var(--white); border-color: var(--navy); }
+    .accent-card .kpi-label, .accent-card .kpi-note { color: var(--mint); }
+    .accent-card .kpi-value { color: var(--yellow); }
+    .section-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 22px; margin-bottom: 22px; }
+    .panel { padding: 22px; }
+    .panel-heading { display: flex; justify-content: space-between; gap: 16px; align-items: start; margin-bottom: 18px; }
+    .panel-heading h2 { margin-bottom: 4px; font-size: 1.15rem; letter-spacing: -.025em; }
+    .panel-heading p { margin: 0; color: var(--muted); font-size: .82rem; }
+    .funnel { display: grid; gap: 12px; }
+    .funnel-row { display: grid; grid-template-columns: 150px 1fr 50px; gap: 12px; align-items: center; font-size: .84rem; }
+    .funnel-label { font-weight: 700; }
+    .bar-track { height: 14px; overflow: hidden; border-radius: 999px; background: var(--mint-2); }
+    .bar-fill { height: 100%; min-width: 3px; border-radius: inherit; background: var(--navy-2); }
+    .funnel-row:first-child .bar-fill { background: var(--yellow); }
+    .funnel-count { color: var(--muted); font-weight: 800; text-align: right; }
+    .list { display: grid; gap: 12px; }
+    .list-row { display: grid; grid-template-columns: 1fr 80px; gap: 12px; align-items: center; }
+    .list-row strong { display: block; font-size: .88rem; }
+    .list-row small { color: var(--muted); }
+    .mini-track { height: 7px; margin-top: 5px; overflow: hidden; border-radius: 99px; background: var(--mint-2); }
+    .mini-fill { height: 100%; border-radius: inherit; background: var(--navy-2); }
+    .list-count { font-weight: 800; text-align: right; }
+    .trend { display: grid; grid-template-columns: repeat(14, 1fr); align-items: end; gap: 7px; height: 185px; padding-top: 15px; border-bottom: 1px solid var(--line); }
+    .trend-day { display: grid; grid-template-rows: 1fr auto; align-items: end; height: 100%; gap: 7px; text-align: center; }
+    .trend-bar { width: 100%; min-height: 4px; border-radius: 4px 4px 0 0; background: var(--navy-2); }
+    .trend-day:last-child .trend-bar { background: var(--yellow); }
+    .trend-day small { color: var(--muted); font-size: .68rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+    th, td { padding: 12px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+    th { color: var(--muted); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; }
+    td:last-child, th:last-child { text-align: right; }
+    .event-pill { display: inline-block; padding: 3px 7px; border-radius: 99px; background: var(--mint-2); color: var(--navy-2); font-size: .72rem; font-weight: 800; }
+    .footer-note { margin-top: 24px; color: var(--muted); font-size: .78rem; }
+    @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } .section-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { .dashboard-shell { width: min(100% - 28px, 540px); } .header-row { display: block; } .controls { margin-top: 22px; } .kpi-grid { grid-template-columns: 1fr; } .panel { padding: 16px; } .funnel-row { grid-template-columns: 125px 1fr 38px; gap: 8px; } .trend { gap: 3px; } }
+  </style>
+</head>
+<body>
+  <header class="dashboard-header">
+    <div class="dashboard-shell header-row">
+      <div>
+        <p class="eyebrow">Tilen Kungu / measurement</p>
+        <h1>Event tracking dashboard</h1>
+        <p class="header-copy">A reusable reporting view for consultation intent, secure contact completion, and engagement with the “How I Work” cards.</p>
+      </div>
+      <div class="controls">
+        <label for="rangeSelect">Reporting range</label>
+        <select id="rangeSelect">
+          <option value="7">Last 7 days</option>
+          <option value="30" selected>Last 30 days</option>
+          <option value="90">Last 90 days</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="dashboard-shell">
+      <div class="notice">
+        <div aria-hidden="true">ⓘ</div>
+        <div><strong>Template mode</strong><p>Replace <code>window.analyticsDashboardData.events</code> with an export from your analytics provider. The sample data below is intentionally fictional.</p></div>
+      </div>
+
+      <section class="kpi-grid" aria-label="Key metrics">
+        <article class="card kpi"><span class="kpi-label">Consultation intent</span><div class="kpi-value" id="consultationIntents">—</div><p class="kpi-note">Valid consultation forms prepared</p></article>
+        <article class="card kpi accent-card"><span class="kpi-label">Secure sends</span><div class="kpi-value" id="secureSends">—</div><p class="kpi-note">Successful authenticated contact sends</p></article>
+        <article class="card kpi"><span class="kpi-label">Send-through rate</span><div class="kpi-value" id="sendRate">—</div><p class="kpi-note">Secure sends ÷ consultation intent</p></article>
+        <article class="card kpi"><span class="kpi-label">Workflow interactions</span><div class="kpi-value" id="workflowInteractions">—</div><p class="kpi-note">Clicks across the four workflow cards</p></article>
+      </section>
+
+      <div class="section-grid">
+        <section class="card panel">
+          <div class="panel-heading"><div><h2>Consultation conversion funnel</h2><p>Track the journey from request preparation to secure send.</p></div></div>
+          <div class="funnel" id="funnel"></div>
+        </section>
+        <section class="card panel">
+          <div class="panel-heading"><div><h2>Workflow engagement</h2><p>Which collaboration step earns the most attention?</p></div></div>
+          <div class="list" id="workflowList"></div>
+        </section>
+      </div>
+
+      <section class="card panel" style="margin-bottom:22px">
+        <div class="panel-heading"><div><h2>Event activity</h2><p>Daily volume for the selected reporting range.</p></div></div>
+        <div class="trend" id="trend"></div>
+      </section>
+
+      <section class="card panel">
+        <div class="panel-heading"><div><h2>Recent tracked events</h2><p>Use this table to validate the provider export and event parameters.</p></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Time</th><th>Event</th><th>Useful dimensions</th><th>Path</th></tr></thead><tbody id="eventsTable"></tbody></table></div>
+      </section>
+      <p class="footer-note">Defined events: <code>consultation_form_submitted</code>, <code>contact_form_submitted</code>, and <code>workflow_card_interaction</code>. No names, email addresses, or project descriptions should be imported into this dashboard.</p>
+    </div>
+  </main>
+
+  <script>
+    // Replace this sample array with your analytics provider export.
+    // Expected shape: { name, timestamp, params: { focus_area, timeline, form_type, step, page_path } }
+    window.analyticsDashboardData = {
+      events: [
+        { name: 'consultation_form_submitted', timestamp: '2026-12-03T08:14:00Z', params: { focus_area: 'Website or web application', timeline: 'Within the next month', page_path: '/' } },
+        { name: 'workflow_card_interaction', timestamp: '2026-12-03T08:22:00Z', params: { step: 'discovery-kickoff', page_path: '/' } },
+        { name: 'workflow_card_interaction', timestamp: '2026-12-03T09:10:00Z', params: { step: 'weekly-updates', page_path: '/' } },
+        { name: 'contact_form_submitted', timestamp: '2026-12-03T09:16:00Z', params: { form_type: 'consultation', page_path: '/' } },
+        { name: 'consultation_form_submitted', timestamp: '2026-12-02T11:40:00Z', params: { focus_area: 'Inventory or business system', timeline: 'Exploring options', page_path: '/' } },
+        { name: 'workflow_card_interaction', timestamp: '2026-12-02T11:42:00Z', params: { step: 'scope-revisions', page_path: '/' } },
+        { name: 'workflow_card_interaction', timestamp: '2026-12-02T11:43:00Z', params: { step: 'scope-revisions', page_path: '/' } },
+        { name: 'contact_form_submitted', timestamp: '2026-12-02T12:05:00Z', params: { form_type: 'contact', page_path: '/' } },
+        { name: 'consultation_form_submitted', timestamp: '2026-11-29T14:30:00Z', params: { focus_area: 'Technical support or testing', timeline: 'As soon as possible', page_path: '/' } },
+        { name: 'workflow_card_interaction', timestamp: '2026-11-29T14:36:00Z', params: { step: 'troubleshooting-handoff', page_path: '/' } },
+        { name: 'workflow_card_interaction', timestamp: '2026-11-27T10:20:00Z', params: { step: 'discovery-kickoff', page_path: '/' } },
+        { name: 'consultation_form_submitted', timestamp: '2026-11-25T16:10:00Z', params: { focus_area: 'Website or web application', timeline: 'Within the next quarter', page_path: '/' } },
+        { name: 'contact_form_submitted', timestamp: '2026-11-25T16:18:00Z', params: { form_type: 'consultation', page_path: '/' } }
+      ]
+    };
+
+    const labels = {
+      'discovery-kickoff': 'Discovery & kickoff',
+      'weekly-updates': 'Weekly rhythm & updates',
+      'scope-revisions': 'Scope, timelines & revisions',
+      'troubleshooting-handoff': 'Troubleshooting & handoff'
+    };
+    const names = {
+      consultation_form_submitted: 'Consultation intent',
+      contact_form_submitted: 'Secure contact send',
+      workflow_card_interaction: 'Workflow interaction'
+    };
+    const $ = selector => document.querySelector(selector);
+    const formatDate = value => new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric' }).format(new Date(value));
+    const inRange = (event, days) => Date.now() - new Date(event.timestamp).getTime() <= days * 86400000;
+    const countBy = (events, getKey) => events.reduce((result, event) => { const key = getKey(event) || 'Unknown'; result[key] = (result[key] || 0) + 1; return result; }, {});
+
+    function render() {
+      const days = Number($('#rangeSelect').value);
+      const events = (window.analyticsDashboardData.events || []).filter(event => inRange(event, days));
+      const consultation = events.filter(event => event.name === 'consultation_form_submitted');
+      const sends = events.filter(event => event.name === 'contact_form_submitted' && event.params?.form_type === 'consultation');
+      const workflow = events.filter(event => event.name === 'workflow_card_interaction');
+      const rate = consultation.length ? Math.round((sends.length / consultation.length) * 100) : 0;
+
+      $('#consultationIntents').textContent = consultation.length;
+      $('#secureSends').textContent = sends.length;
+      $('#sendRate').textContent = `${rate}%`;
+      $('#workflowInteractions').textContent = workflow.length;
+
+      const funnel = [
+        ['Consultation intent', consultation.length],
+        ['Secure consultation send', sends.length]
+      ];
+      const maxFunnel = Math.max(...funnel.map(item => item[1]), 1);
+      $('#funnel').innerHTML = funnel.map(([label, count]) => `<div class="funnel-row"><span class="funnel-label">${label}</span><span class="bar-track"><span class="bar-fill" style="width:${Math.max((count / maxFunnel) * 100, count ? 4 : 0)}%"></span></span><span class="funnel-count">${count}</span></div>`).join('');
+
+      const workflowCounts = countBy(workflow, event => event.params?.step);
+      const workflowRows = Object.entries(labels).map(([key, label]) => [label, workflowCounts[key] || 0]).sort((a, b) => b[1] - a[1]);
+      const maxWorkflow = Math.max(...workflowRows.map(row => row[1]), 1);
+      $('#workflowList').innerHTML = workflowRows.map(([label, count]) => `<div class="list-row"><div><strong>${label}</strong><div class="mini-track"><div class="mini-fill" style="width:${Math.max((count / maxWorkflow) * 100, count ? 5 : 0)}%"></div></div></div><span class="list-count">${count}</span></div>`).join('');
+
+      const today = new Date();
+      const daily = Array.from({ length: 14 }, (_, index) => { const date = new Date(today); date.setHours(0, 0, 0, 0); date.setDate(today.getDate() - (13 - index)); return { date, count: events.filter(event => new Date(event.timestamp).toDateString() === date.toDateString()).length }; });
+      const maxDaily = Math.max(...daily.map(day => day.count), 1);
+      $('#trend').innerHTML = daily.map(day => `<div class="trend-day"><span class="trend-bar" style="height:${Math.max((day.count / maxDaily) * 100, day.count ? 5 : 2)}%" title="${day.count} events"></span><small>${day.date.getDate()}</small></div>`).join('');
+
+      $('#eventsTable').innerHTML = events.slice().sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp)).slice(0, 10).map(event => {
+        const useful = event.name === 'workflow_card_interaction' ? labels[event.params?.step] || event.params?.step : event.name === 'consultation_form_submitted' ? `${event.params?.focus_area || '—'} / ${event.params?.timeline || '—'}` : event.params?.form_type || '—';
+        return `<tr><td>${formatDate(event.timestamp)}</td><td><span class="event-pill">${names[event.name] || event.name}</span></td><td>${useful}</td><td>${event.params?.page_path || '—'}</td></tr>`;
+      }).join('') || '<tr><td colspan="4">No events in this range.</td></tr>';
+    }
+    $('#rangeSelect').addEventListener('change', render);
+    render();
+  </script>
+</body>
+</html>
