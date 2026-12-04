@@ -225,3 +225,50 @@ Before importing:
 6. Replace the homepage `data-gtm-container-id` value with the approved container ID and deploy the site.
 
 The JSON template assumes the site’s consent gate controls whether GTM is loaded. If your organization uses a separate CMP, keep the loader disabled until that CMP reports analytics consent and map its withdrawal behavior to the same `tilenAnalyticsConsent` decision.
+
+## Testing GTM Preview and GA4 DebugView
+
+Use a test browser window and non-real form data. The site does not load GTM until the visitor selects **Accept analytics** in the consent banner. If analytics is rejected or consent has not been granted, no GTM or GA4 events should appear; this is expected behavior.
+
+### 1. Start GTM Preview mode
+
+1. Sign in to [Google Tag Manager](https://tagmanager.google.com/) and open the web container.
+2. Open the workspace containing the imported tags and triggers.
+3. Click **Preview**.
+4. Enter `https://kungutech.vercel.app/` and click **Connect**. Keep the debug parameter enabled unless it breaks the page.
+5. In the previewed site, click **Accept analytics**. Confirm that Tag Assistant reports the container as connected.
+6. Return to Tag Assistant and inspect the event timeline, tags, triggers, and variables. Google’s official instructions are in [Preview and debug containers](https://support.google.com/tagmanager/answer/6107056?hl=en).
+
+### 2. Test the three site events
+
+In the previewed site, perform these actions one at a time:
+
+- Click each “How I Work” card. Confirm `workflow_card_interaction` appears and that `step` and `page_path` have values.
+- Complete the consultation form with test data. Confirm `consultation_form_submitted` appears with `focus_area`, `timeline`, and `page_path`.
+- Complete the authenticated contact send with test data. Confirm `contact_form_submitted` appears with `form_type` and `page_path` only after the API request succeeds.
+
+For each event, confirm that the matching Custom Event trigger fires the matching GA4 Event tag. Open the tag details and verify that the Measurement ID is the real `G-...` value, not `G-XXXXXXXXXX`. Also confirm that names, email addresses, project details, and message text are not sent as analytics parameters.
+
+### 3. Check GA4 DebugView
+
+1. Open the same GA4 property connected to the imported GTM tags.
+2. Go to **Admin → Data display → DebugView**.
+3. Use the device selector if more than one test device is active.
+4. Re-run the three actions above. Events should appear in the Seconds stream shortly after they fire.
+5. Select each event to inspect its parameters. Confirm the event names and low-cardinality parameters match the application schema.
+
+Google states that Tag Assistant or GTM Preview enables debug mode for the personal test device, and that privacy controls or missing analytics consent can prevent events from appearing in DebugView. See [Monitor events in DebugView](https://support.google.com/analytics/answer/7201382?hl=en).
+
+### 4. Consent and failure tests
+
+- Reload in a clean or private window and do not choose Accept. GTM should not load and DebugView should remain empty.
+- Choose **Reject analytics**, then click a workflow card. No GA4 tag should fire.
+- Choose **Accept analytics**, verify events, then use the footer’s **Privacy settings** control to reject analytics. Future events should stop and the dynamic GTM script should be removed.
+- Submit an invalid consultation form. It should not create `consultation_form_submitted`.
+- Cause a failed contact API request. It should not create `contact_form_submitted`.
+
+### 5. If Preview does not connect
+
+Check that the real GTM container ID is present in `index.html`, that the container has been imported into the correct workspace, and that the site is deployed with the change. Temporarily disable ad blockers for the test domain. If the debug URL disrupts the page, reconnect with **Include debug signal in the URL** disabled. Google’s troubleshooting guidance is in [Troubleshoot with Tag Assistant](https://support.google.com/tagmanager/answer/10039345?hl=en).
+
+Do not treat a successful Preview or DebugView test as a substitute for reviewing consent, privacy copy, data retention, and production access controls before publishing.
