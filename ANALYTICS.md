@@ -201,6 +201,8 @@ The provider measurement ID, GTM container ID, or provider credentials should be
 
 The homepage now starts with analytics disabled. It stores the visitor’s choice under the local-storage key `tilenAnalyticsConsent` and loads GTM only after the visitor chooses **Accept analytics**. Choosing **Reject analytics** keeps essential site functions available but prevents analytics events from being forwarded. The footer’s **Privacy settings** control reopens the choice.
 
+The implementation also initializes Google Consent Mode with `analytics_storage`, `ad_storage`, `ad_user_data`, and `ad_personalization` set to `denied`. Accepting analytics updates only `analytics_storage` to `granted`; advertising storage and advertising personalization remain denied. Rejecting or withdrawing consent sends a denied update, removes the dynamic GTM script, clears common analytics cookies, and blocks future application events.
+
 To connect the live container, replace the empty value in the homepage root element:
 
 ```html
