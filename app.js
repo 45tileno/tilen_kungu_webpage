@@ -8,6 +8,14 @@ const logoutButton = document.querySelector('#logoutButton');
 const authMessage = document.querySelector('#authMessage');
 const contactForm = document.querySelector('#contactForm');
 const formMessage = document.querySelector('#formMessage');
+window.dataLayer = window.dataLayer || [];
+
+function trackEvent(name, params = {}) {
+  const payload = { ...params, page_path: window.location.pathname };
+  if (typeof window.gtag === 'function') window.gtag('event', name, payload);
+  if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event: name, ...payload });
+  window.dispatchEvent(new CustomEvent('analytics:event', { detail: { name, params: payload } }));
+}
 
 function getSessionId() { return localStorage.getItem(sessionKey); }
 function setSessionId(value) { value ? localStorage.setItem(sessionKey, value) : localStorage.removeItem(sessionKey); }
@@ -81,6 +89,9 @@ contactForm?.addEventListener('submit', async event => {
     const response = await fetch(`${apiBase}/api/contact`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-session-id': sessionId }, body: JSON.stringify(formData) });
     const result = await response.json();
     if (!response.ok || !result.success) throw new Error(result.message || 'Unable to send your message.');
+    trackEvent('contact_form_submitted', {
+      form_type: formData.subject.startsWith('Consultation request:') ? 'consultation' : 'contact'
+    });
     setFormMessage(result.message || 'Your message was sent successfully.', 'success');
     contactForm.reset();
   } catch (error) { setFormMessage(error.message || 'Unable to send your message right now.'); }
@@ -101,6 +112,10 @@ consultationForm?.addEventListener('submit', event => {
   }
   const subject = `Consultation request: ${values.consultationType}`;
   const message = `Preferred timeline: ${values.timeline}\n\nProject details:\n${values.details}`;
+  trackEvent('consultation_form_submitted', {
+    focus_area: values.consultationType,
+    timeline: values.timeline
+  });
   const setValue = (selector, value) => { const field = document.querySelector(selector); if (field) field.value = value; };
   setValue('#name', values.name);
   setValue('#email', values.email);
@@ -113,6 +128,13 @@ consultationForm?.addEventListener('submit', event => {
   document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 checkAuth();
+
+
+document.querySelectorAll('[data-workflow-step]').forEach(card => {
+  card.addEventListener('click', () => trackEvent('workflow_card_interaction', {
+    step: card.dataset.workflowStep
+  }));
+});
 
 const chatPanel = document.querySelector('[data-chat-panel]');
 const chatMessages = document.querySelector('[data-chat-messages]');
