@@ -9,13 +9,53 @@ const authMessage = document.querySelector('#authMessage');
 const contactForm = document.querySelector('#contactForm');
 const formMessage = document.querySelector('#formMessage');
 window.dataLayer = window.dataLayer || [];
+const analyticsConsentKey = 'tilenAnalyticsConsent';
+const gtmContainerId = document.documentElement.dataset.gtmContainerId || '';
+
+function getAnalyticsConsent() { return localStorage.getItem(analyticsConsentKey); }
+function loadGtm() {
+  if (!gtmContainerId || document.querySelector(`script[data-gtm-container="${gtmContainerId}"]`)) return;
+  window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmContainerId)}`;
+  script.dataset.gtmContainer = gtmContainerId;
+  document.head.appendChild(script);
+}
+function clearAnalyticsCookies() {
+  ['_ga', '_gid', '_gat', '_gcl_au'].forEach(name => {
+    document.cookie = `${name}=; Max-Age=0; path=/`;
+    document.cookie = `${name}=; Max-Age=0; path=/; domain=${location.hostname}`;
+  });
+}
+function setAnalyticsConsent(value) {
+  localStorage.setItem(analyticsConsentKey, value);
+  document.querySelector('#cookieConsent')?.classList.add('is-hidden');
+  if (value === 'granted') loadGtm();
+  else {
+    document.querySelector(`script[data-gtm-container="${gtmContainerId}"]`)?.remove();
+    clearAnalyticsCookies();
+  }
+}
+function initialiseConsentBanner() {
+  const banner = document.querySelector('#cookieConsent');
+  const consent = getAnalyticsConsent();
+  if (consent === 'granted') loadGtm();
+  if (consent) banner?.classList.add('is-hidden');
+  banner?.querySelector('[data-consent="accept"]')?.addEventListener('click', () => setAnalyticsConsent('granted'));
+  banner?.querySelector('[data-consent="reject"]')?.addEventListener('click', () => setAnalyticsConsent('denied'));
+  document.querySelector('#privacySettings')?.addEventListener('click', () => banner?.classList.remove('is-hidden'));
+}
 
 function trackEvent(name, params = {}) {
+  if (getAnalyticsConsent() !== 'granted') return;
   const payload = { ...params, page_path: window.location.pathname };
   if (typeof window.gtag === 'function') window.gtag('event', name, payload);
   if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event: name, ...payload });
   window.dispatchEvent(new CustomEvent('analytics:event', { detail: { name, params: payload } }));
 }
+
+initialiseConsentBanner();
 
 function getSessionId() { return localStorage.getItem(sessionKey); }
 function setSessionId(value) { value ? localStorage.setItem(sessionKey, value) : localStorage.removeItem(sessionKey); }

@@ -57,3 +57,18 @@
 .consultation-form .form-footnote{margin-top:0}
 @media(max-width:900px){.consultation-grid{grid-template-columns:1fr;gap:36px}}
 @media(max-width:600px){.consultation-form-wrap{padding:19px}}
+
+
+/* Privacy and consent controls */
+.cookie-consent{position:fixed;right:20px;bottom:20px;z-index:50;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;width:min(680px,calc(100vw - 40px));padding:22px;background:var(--navy);color:var(--white);box-shadow:0 20px 60px rgba(8,37,29,.3)}
+.cookie-consent .eyebrow{margin-bottom:8px;color:var(--accent)}
+.cookie-consent h2{margin:0 0 8px;font-size:1.25rem}
+.cookie-consent p:not(.eyebrow){margin:0;color:#d4e7de;font-size:.82rem;line-height:1.55}
+.cookie-consent a{color:var(--accent);font-weight:800}
+.cookie-consent-actions{display:flex;flex-wrap:wrap;gap:9px;justify-content:flex-end}
+.cookie-consent-actions .button{white-space:nowrap}
+.button-outline{border:1px solid #7fa997;background:transparent;color:var(--white)}
+.button-outline:hover{border-color:var(--accent);background:var(--navy-2);color:var(--accent)}
+.footer-link-button{border:0;background:transparent;color:inherit;padding:0;font:inherit;font-size:inherit;font-weight:inherit;cursor:pointer}
+.footer-link-button:hover{color:var(--accent)}
+@media(max-width:600px){.cookie-consent{right:12px;bottom:12px;grid-template-columns:1fr;width:calc(100vw - 24px);padding:18px}.cookie-consent-actions{justify-content:stretch}.cookie-consent-actions .button{flex:1}}

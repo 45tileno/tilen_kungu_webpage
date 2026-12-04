@@ -1,0 +1,124 @@
+{
+  "exportFormatVersion": 2,
+  "exportTime": "2026-12-04 11:22:00",
+  "containerVersion": {
+    "accountId": "ACCOUNT_ID",
+    "containerId": "CONTAINER_ID",
+    "containerVersionId": "0",
+    "name": "Tilen Kungu analytics events - import template",
+    "description": "Custom event triggers and GA4 event tags for the consent-gated portfolio analytics bridge.",
+    "container": {
+      "accountId": "ACCOUNT_ID",
+      "containerId": "CONTAINER_ID",
+      "name": "Tilen Kungu website",
+      "publicId": "GTM-XXXXXXX",
+      "usageContext": ["WEB"],
+      "fingerprint": "0",
+      "tagManagerUrl": "https://tagmanager.google.com/"
+    },
+    "tag": [
+      {
+        "accountId": "ACCOUNT_ID",
+        "containerId": "CONTAINER_ID",
+        "tagId": "1",
+        "name": "GA4 - consultation_form_submitted",
+        "type": "gaawe",
+        "parameter": [
+          { "type": "TEMPLATE", "key": "eventName", "value": "consultation_form_submitted" },
+          {
+            "type": "LIST",
+            "key": "eventParameters",
+            "list": [
+              { "type": "MAP", "map": [{ "type": "TEMPLATE", "key": "parameter", "value": "focus_area" }, { "type": "TEMPLATE", "key": "value", "value": "{{DLV - focus_area}}" }] },
+              { "type": "MAP", "map": [{ "type": "TEMPLATE", "key": "parameter", "value": "timeline" }, { "type": "TEMPLATE", "key": "value", "value": "{{DLV - timeline}}" }] },
+              { "type": "MAP", "map": [{ "type": "TEMPLATE", "key": "parameter", "value": "page_path" }, { "type": "TEMPLATE", "key": "value", "value": "{{DLV - page_path}}" }] }
+            ]
+          },
+          { "type": "TEMPLATE", "key": "measurementId", "value": "{{GA4 - Measurement ID}}" }
+        ],
+        "firingTriggerId": ["1"],
+        "tagFiringOption": "ONCE_PER_EVENT"
+      },
+      {
+        "accountId": "ACCOUNT_ID",
+        "containerId": "CONTAINER_ID",
+        "tagId": "2",
+        "name": "GA4 - contact_form_submitted",
+        "type": "gaawe",
+        "parameter": [
+          { "type": "TEMPLATE", "key": "eventName", "value": "contact_form_submitted" },
+          {
+            "type": "LIST",
+            "key": "eventParameters",
+            "list": [
+              { "type": "MAP", "map": [{ "type": "TEMPLATE", "key": "parameter", "value": "form_type" }, { "type": "TEMPLATE", "key": "value", "value": "{{DLV - form_type}}" }] },
+              { "type": "MAP", "map": [{ "type": "TEMPLATE", "key": "parameter", "value": "page_path" }, { "type": "TEMPLATE", "key": "value", "value": "{{DLV - page_path}}" }] }
+            ]
+          },
+          { "type": "TEMPLATE", "key": "measurementId", "value": "{{GA4 - Measurement ID}}" }
+        ],
+        "firingTriggerId": ["2"],
+        "tagFiringOption": "ONCE_PER_EVENT"
+      },
+      {
+        "accountId": "ACCOUNT_ID",
+        "containerId": "CONTAINER_ID",
+        "tagId": "3",
+        "name": "GA4 - workflow_card_interaction",
+        "type": "gaawe",
+        "parameter": [
+          { "type": "TEMPLATE", "key": "eventName", "value": "workflow_card_interaction" },
+          {
+            "type": "LIST",
+            "key": "eventParameters",
+            "list": [
+              { "type": "MAP", "map": [{ "type": "TEMPLATE", "key": "parameter", "value": "step" }, { "type": "TEMPLATE", "key": "value", "value": "{{DLV - step}}" }] },
+              { "type": "MAP", "map": [{ "type": "TEMPLATE", "key": "parameter", "value": "page_path" }, { "type": "TEMPLATE", "key": "value", "value": "{{DLV - page_path}}" }] }
+            ]
+          },
+          { "type": "TEMPLATE", "key": "measurementId", "value": "{{GA4 - Measurement ID}}" }
+        ],
+        "firingTriggerId": ["3"],
+        "tagFiringOption": "ONCE_PER_EVENT"
+      }
+    ],
+    "trigger": [
+      {
+        "accountId": "ACCOUNT_ID",
+        "containerId": "CONTAINER_ID",
+        "triggerId": "1",
+        "name": "CE - consultation_form_submitted",
+        "type": "CUSTOM_EVENT",
+        "customEventFilter": [{ "type": "EQUALS", "parameter": [{ "type": "TEMPLATE", "key": "arg0", "value": "{{_event}}" }, { "type": "TEMPLATE", "key": "arg1", "value": "consultation_form_submitted" }] }]
+      },
+      {
+        "accountId": "ACCOUNT_ID",
+        "containerId": "CONTAINER_ID",
+        "triggerId": "2",
+        "name": "CE - contact_form_submitted",
+        "type": "CUSTOM_EVENT",
+        "customEventFilter": [{ "type": "EQUALS", "parameter": [{ "type": "TEMPLATE", "key": "arg0", "value": "{{_event}}" }, { "type": "TEMPLATE", "key": "arg1", "value": "contact_form_submitted" }] }]
+      },
+      {
+        "accountId": "ACCOUNT_ID",
+        "containerId": "CONTAINER_ID",
+        "triggerId": "3",
+        "name": "CE - workflow_card_interaction",
+        "type": "CUSTOM_EVENT",
+        "customEventFilter": [{ "type": "EQUALS", "parameter": [{ "type": "TEMPLATE", "key": "arg0", "value": "{{_event}}" }, { "type": "TEMPLATE", "key": "arg1", "value": "workflow_card_interaction" }] }]
+      }
+    ],
+    "variable": [
+      { "accountId": "ACCOUNT_ID", "containerId": "CONTAINER_ID", "variableId": "1", "name": "GA4 - Measurement ID", "type": "c", "parameter": [{ "type": "TEMPLATE", "key": "value", "value": "G-XXXXXXXXXX" }] },
+      { "accountId": "ACCOUNT_ID", "containerId": "CONTAINER_ID", "variableId": "2", "name": "DLV - focus_area", "type": "v", "parameter": [{ "type": "TEMPLATE", "key": "name", "value": "focus_area" }] },
+      { "accountId": "ACCOUNT_ID", "containerId": "CONTAINER_ID", "variableId": "3", "name": "DLV - timeline", "type": "v", "parameter": [{ "type": "TEMPLATE", "key": "name", "value": "timeline" }] },
+      { "accountId": "ACCOUNT_ID", "containerId": "CONTAINER_ID", "variableId": "4", "name": "DLV - form_type", "type": "v", "parameter": [{ "type": "TEMPLATE", "key": "name", "value": "form_type" }] },
+      { "accountId": "ACCOUNT_ID", "containerId": "CONTAINER_ID", "variableId": "5", "name": "DLV - step", "type": "v", "parameter": [{ "type": "TEMPLATE", "key": "name", "value": "step" }] },
+      { "accountId": "ACCOUNT_ID", "containerId": "CONTAINER_ID", "variableId": "6", "name": "DLV - page_path", "type": "v", "parameter": [{ "type": "TEMPLATE", "key": "name", "value": "page_path" }] }
+    ],
+    "builtInVariable": [
+      { "type": "EVENT" }
+    ],
+    "folder": []
+  }
+}

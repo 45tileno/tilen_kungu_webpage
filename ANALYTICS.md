@@ -73,9 +73,9 @@ The local dashboard template mirrors these definitions so the numbers remain con
 
 Use this when the team manages tags centrally through a GTM Web container.
 
-### 1. Install the GTM container snippet
+### 1. Use the consent-gated loader
 
-Add the official GTM `<script>` snippet to the `<head>` and the official `<noscript>` iframe immediately after the opening `<body>` tag. Replace `GTM-XXXXXXX` with the container ID supplied by the analytics owner. Use the exact snippet from the GTM workspace because the container configuration is account-specific.
+Use the consent-gated loader already integrated in `app.js`; do not add a static GTM `<script>` or `<noscript>` snippet, because that could load analytics before the visitor makes a choice. Set the approved container ID in the homepage `data-gtm-container-id` attribute as described in [Consent-gated GTM integration now included](#consent-gated-gtm-integration-now-included).
 
 The existing application code already initializes `window.dataLayer` and pushes events in this shape:
 
@@ -196,3 +196,32 @@ window.addEventListener('analytics:event', event => console.log(event.detail));
 ## Deployment notes
 
 The provider measurement ID, GTM container ID, or provider credentials should be supplied by the analytics owner through the deployment configuration or a reviewed code change. Never commit secret API keys to this repository. After adding the provider bootstrap, run the normal JavaScript checks and verify the production response before publishing the configuration.
+
+## Consent-gated GTM integration now included
+
+The homepage now starts with analytics disabled. It stores the visitor’s choice under the local-storage key `tilenAnalyticsConsent` and loads GTM only after the visitor chooses **Accept analytics**. Choosing **Reject analytics** keeps essential site functions available but prevents analytics events from being forwarded. The footer’s **Privacy settings** control reopens the choice.
+
+To connect the live container, replace the empty value in the homepage root element:
+
+```html
+<html lang="en" data-gtm-container-id="GTM-XXXXXXX">
+```
+
+Do not add the GTM snippet separately when using this loader. The loader creates the GTM start event and script only after consent. If the container ID remains empty, no provider script is loaded and the site remains in provider-unconfigured mode.
+
+This implementation follows the practical pattern described by the [ICO cookies guidance](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guide-to-pecr/cookies-and-similar-technologies/): explain optional analytics, obtain a clear positive choice before non-essential storage/access, and keep essential functions available. The [ICO consent-mechanism guidance](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/how-do-we-manage-consent-in-practice/) also emphasizes equally easy accept/reject choices, granular controls where needed, and an easy way to withdraw consent. Review the final implementation with the applicable local adviser; this code and policy are templates, not legal advice.
+
+## Importing the GTM JSON template
+
+The file [`gtm-container-template.json`](gtm-container-template.json) contains three Custom Event triggers, six data-layer variables, and three GA4 event tags. It is intentionally parameterized with `ACCOUNT_ID`, `CONTAINER_ID`, `GTM-XXXXXXX`, and `G-XXXXXXXXXX` placeholders.
+
+Before importing:
+
+1. Create or open the destination web container and record its GTM container ID.
+2. Open the JSON file and replace the placeholder account/container identifiers and the GA4 Measurement ID with the values for the approved analytics property.
+3. In GTM, use **Admin → Import Container**, select the JSON file, and choose a new workspace or an existing workspace. Google documents the import and merge/overwrite choices in [Container export and import](https://support.google.com/tagmanager/answer/6106997?hl=en).
+4. Prefer **Merge** into a new workspace for the first review. Do not overwrite an existing production workspace without reviewing the import preview.
+5. Confirm the imported tag names, Custom Event triggers, data-layer variables, and GA4 Measurement ID. Publish only after Preview mode and GA4 DebugView checks pass.
+6. Replace the homepage `data-gtm-container-id` value with the approved container ID and deploy the site.
+
+The JSON template assumes the site’s consent gate controls whether GTM is loaded. If your organization uses a separate CMP, keep the loader disabled until that CMP reports analytics consent and map its withdrawal behavior to the same `tilenAnalyticsConsent` decision.
